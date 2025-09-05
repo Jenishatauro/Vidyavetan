@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIDYAVETAN - Scholarship Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <!-- Login/Signup Page -->
+    <div id="loginPage" class="min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-gray-800 mb-2">VIDYAVETAN</h1>
+                <p class="text-gray-600">Your Gateway to Educational Opportunities</p>
+            </div>
+
+            <!-- Login Form -->
+            <div id="loginForm">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6 text-center">Login</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Email</label>
+                        <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your email">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Password</label>
+                        <input type="password" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition duration-300">
+                        Login
+                    </button>
+                </form>
+                <p class="text-center mt-4 text-gray-600">
+                    Don't have an account? 
+                    <button onclick="showSignup()" class="text-blue-600 hover:text-blue-800 font-medium">Sign up</button>
+                </p>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signupForm" class="hidden">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6 text-center">Sign Up</h2>
+                <form onsubmit="handleSignup(event)">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Full Name</label>
+                        <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your full name">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Email</label>
+                        <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your email">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Phone Number</label>
+                        <input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your phone number">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 text-sm font-medium mb-2">Password</label>
+                        <input type="password" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Create a password">
+                    </div>
+                    <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition duration-300">
+                        Sign Up
+                    </button>
+                </form>
+                <p class="text-center mt-4 text-gray-600">
+                    Already have an account? 
+                    <button onclick="showLogin()" class="text-blue-600 hover:text-blue-800 font-medium">Login</button>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboard" class="hidden min-h-screen">
+        <!-- Header -->
+        <header class="bg-white shadow-lg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center py-6">
+                    <div class="flex items-center">
+                        <h1 class="text-3xl font-bold text-gray-900">VIDYAVETAN</h1>
+                        <span class="ml-3 text-sm text-gray-600">Scholarship Portal</span>
+                    </div>
+                    <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition duration-300">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-white mb-4">Explore Scholarship Categories</h2>
+                <p class="text-xl text-white opacity-90">Find the perfect scholarship opportunity for your educational journey</p>
+            </div>
+
+            <!-- Category Cards -->
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <!-- General Scholarships -->
+                <div class="bg-white rounded-2xl shadow-xl p-8 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">🏆</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">General Scholarships</h3>
+                        <p class="text-gray-600">Merit-based and need-based scholarships for all students regardless of category</p>
+                    </div>
+                    <button onclick="showScholarships('general')" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-3 px-4 rounded-lg transition duration-300">
+                        View Scholarships
+                    </button>
+                </div>
+
+                <!-- Minority Scholarships -->
+                <div class="bg-white rounded-2xl shadow-xl p-8 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">🎓</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Minority Scholarships</h3>
+                        <p class="text-gray-600">Scholarships for minority communities including Muslims, Christians, Sikhs, Buddhists, and others</p>
+                    </div>
+                    <button onclick="showScholarships('minority')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-4 rounded-lg transition duration-300">
+                        View Scholarships
+                    </button>
+                </div>
+
+                <!-- SC/ST Scholarships -->
+                <div class="bg-white rounded-2xl shadow-xl p-8 card-hover">
+                    <div class="text-center mb-6">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl">📚</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">SC/ST Scholarships</h3>
+                        <p class="text-gray-600">Scholarships for Scheduled Castes and Scheduled Tribes students</p>
+                    </div>
+                    <button onclick="showScholarships('scst')" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition duration-300">
+                        View Scholarships
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scholarship Listings -->
+            <div id="scholarshipListings" class="hidden">
+                <div class="bg-white rounded-2xl shadow-xl p-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 id="categoryTitle" class="text-2xl font-bold text-gray-800"></h3>
+                        <button onclick="hideScholarships()" class="text-gray-500 hover:text-gray-700">
+                            <span class="text-2xl">×</span>
+                        </button>
+                    </div>
+                    <div id="scholarshipList" class="space-y-4"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Comprehensive scholarship data
+        const scholarships = {
+            general: [
+                {
+                    name: "INSPIRE Scholarship",
+                    description: "For students pursuing higher education in Natural and Basic Sciences",
+                    eligibility: "Top 1% in Class XII board exams, pursuing BSc/MSc/PhD in science",
+                    amount: "₹80,000 per year",
+                    link: "https://online-inspire.gov.in/"
+                },
+                {
+                    name: "KVPY Fellowship",
+                    description: "Kishore Vaigyanik Protsahan Yojana for research in science",
+                    eligibility: "Students in Class XI, XII and 1st year of UG with aptitude for research",
+                    amount: "₹5,000 - ₹7,000 per month + annual grant",
+                    link: "http://kvpy.iisc.ernet.in/"
+                },
+                {
+                    name: "National Talent Search Examination (NTSE)",
+                    description: "Merit scholarship for talented students",
+                    eligibility: "Class X students with high academic performance",
+                    amount: "₹1,250 - ₹2,000 per month",
+                    link: "http://www.ncert.nic.in/programmes/talent_exam/index_talent.html"
+                },
+                {
+                    name: "Central Sector Scheme of Scholarship",
+                    description: "For college and university students",
+                    eligibility: "Top 82,000 students in Class XII from recognized boards",
+                    amount: "₹10,000 - ₹20,000 per year",
+                    link: "https://scholarships.gov.in/"
+                },
+                {
+                    name: "Prime Minister's Scholarship Scheme",
+                    description: "For wards of Ex-Servicemen and Ex-Coast Guard personnel",
+                    eligibility: "Children of ex-servicemen, minimum 60% in Class XII",
+                    amount: "₹2,250 - ₹3,000 per month",
+                    link: "https://scholarships.gov.in/"
+                },
+                {
+                    name: "Aditya Birla Scholarship",
+                    description: "For engineering and management students",
+                    eligibility: "Students in premier institutions like IIT, IIM with excellent academics",
+                    amount: "₹175,000 per year",
+                    link: "https://www.adityabirlascholars.com/"
+                },
+                {
+                    name: "Sitaram Jindal Foundation Scholarship",
+                    description: "For meritorious students from economically weaker sections",
+                    eligibility: "Students with good academic record, family income < ₹5 lakh",
+                    amount: "₹20,000 - ₹50,000 per year",
+                    link: "https://www.sitaramjindalfoundation.org/"
+                },
+                {
+                    name: "Reliance Foundation Undergraduate Scholarship",
+                    description: "For undergraduate students across various disciplines",
+                    eligibility: "First-year UG students with minimum 60% in Class XII",
+                    amount: "₹2,00,000 over 4 years",
+                    link: "https://www.reliancefoundation.org/"
+                },
+                {
+                    name: "Tata Scholarship (Cornell University)",
+                    description: "For Indian students at Cornell University",
+                    eligibility: "Indian citizens admitted to Cornell University",
+                    amount: "Up to $60,000 per year",
+                    link: "https://www.cornell.edu/admissions/undergraduate/apply/international-students"
+                },
+                {
+                    name: "JN Tata Endowment Scholarship",
+                    description: "For higher studies abroad",
+                    eligibility: "Indian nationals for postgraduate studies abroad",
+                    amount: "₹10 lakh (loan scholarship)",
+                    link: "https://www.jntataendowment.org/"
+                },
+                {
+                    name: "Inlaks Shivdasani Foundation Scholarship",
+                    description: "For studies at top universities abroad",
+                    eligibility: "Indian citizens under 30 years for postgraduate studies",
+                    amount: "Up to $100,000",
+                    link: "https://www.inlaksfoundation.org/"
+                },
+                {
+                    name: "Narotam Sekhsaria Foundation Scholarship",
+                    description: "For undergraduate and postgraduate studies",
+                    eligibility: "Meritorious students with financial need",
+                    amount: "₹50,000 - ₹2,00,000 per year",
+                    link: "https://www.nsfoundation.co.in/"
+                }
+            ],
+            minority: [
+                {
+                    name: "Pre-Matric Scholarship for Minorities",
+                    description: "For students of class I to X belonging to minority communities",
+                    eligibility: "Minority community students, family income < ₹1 lakh",
+                    amount: "₹1,000 - ₹5,700 per year",
+                    link: "https://scholarships.gov.in/"
+                },
+                {
+                    name: "Post-Matric Scholarship for Minorities",
+                    description: "For students pursuing higher education from class XI onwards",
+                    eligibility: "Minority community students, family income < ₹2 lakh",
+                    amount: "₹380 - ₹17,000 per year",
+                    link: "https://scholarships.gov.in/"
+                },
+                {
+                    name: "Merit-cum-Means Scholarship for Professional Courses",
+                    description: "For minority students in professional/technical courses",
+                    eligibility: "60% marks in qualifying exam, family income < ₹2.5 lakh",
+                    amount: "₹20,000 per year",
+                    link: "https://scholarships.gov.in/"
+                },
+                {
+                    name: "Maulana Azad National Fellowship",
+                    description: "For minority students pursuing M.Phil/Ph.D",
+                    eligibility: "UGC-NET qualified minority students",
+                    amount: "₹25,000 - ₹28,000 per month",
+                    link: "https://www.ugc.ac.in/"
+                },
+                {
+                    name: "Begum Hazrat Mahal National Scholarship",
+                    description: "For minority girl students from class IX to XII",
+                    eligibility: "Minority girl students, family income < ₹2 lakh",
+                    amount: "₹5,000 - ₹6,000 per year",
+                    link: "https://scholarships.gov.in/"
+                },
+                {
+                    name: "Free Coaching for Minorities",
+                    description: "Coaching for competitive examinations",
+                    eligibility: "Minority community students preparing for competitive exams",
+                    amount: "Free coaching worth ₹1,00,000",
+                    link: "https://minorityaffairs.gov.in/"
+                },
+                {
+                    name: "Padho Pardesh Scheme",
+                    description: "Interest subsidy on education loan for overseas studies",
+                    eligibility: "Minority students with education loan for foreign studies",
+                    amount: "Interest subsidy on loan up to ₹20 lakh",
+                    link: "https://minorityaffairs.gov.in/"
+                },
+                {
+                    name: "Naya Savera Scheme",
+                    description: "Free coaching and allied scheme for minorities",
+                    eligibility: "Minority students for various competitive examinations",
+                    amount: "Free coaching + stipend",
+                    link: "https://minorityaffairs.gov.in/"
+                },
+                {
+                    name: "Gharib Nawaz Employment Scheme",
+                    description: "Skill development and employment for minorities",
+                    eligibility: "Minority youth aged 17-35 years",
+                    amount: "Training cost + placement assistance",
+                    link: "https://minorityaffairs.gov.in/"
+                },
+                {
+                    name: "Seekho Aur Kamao Scheme",
+                    description: "Skill development scheme for minorities",
+                    eligibility: "Minority youth aged 14-35 years",
+                    amount: "Training + monthly stipend",
+                    link: "https://minorityaffairs.gov.in/"
+                },
+                {
+                    name: "USTTAD Scheme",
+                    description: "Upgrading skills and training in traditional arts/crafts",
+                    eligibility: "Minority artisans and craftsmen",
+                    amount: "Training cost + toolkit",
+                    link: "https://minorityaffairs.gov.in/"
+                },
+                {
+                    name: "Hamari Dharohar Scheme",
+                    description: "Preservation of rich heritage of minorities",
+                    eligibility: "Minority institutions and organizations",
+                    amount: "Project-based funding",
+                    link: "https://minorityaffairs.gov.in/"
+                }
+            ],
+            scst: [
+                {
+                    name: "Pre-Matric Scholarship for SC Students",
+                    description: "For SC students studying in classes IX and X",
+                    eligibility: "SC category, family income < ₹2.5 lakh",
+                    amount: "₹150 - ₹750 per year",
+                    link: "https://scholarships.gov.in/"
+                },
+                {
+                    name: "Post-Matric Scholarship for SC Students",
+                    description: "For SC students pursuing higher education",
+                    eligibility: "SC category, family income < ₹2.5 lakh",
+                    amount: "₹380 - ₹17,000 per year",
+                    link: "https://scholarships.gov.in/"
+                },
+                {
+                    name: "Pre-Matric Scholarship for ST Students",
+                    description: "For ST students studying in classes IX and X",
+                    eligibility: "ST category, family income < ₹2.5 lakh",
+                    amount: "₹150 - ₹750 per year",
+                    link: "https://scholarships.gov.in/"
+                },
+                {
+                    name: "Post-Matric Scholarship for ST Students",
+                    description: "For ST students pursuing higher education",
+                    eligibility: "ST category, family income < ₹2.5 lakh",
+                    amount: "₹380 - ₹17,000 per year",
+                    link: "https://scholarships.gov.in/"
+                },
+                {
+                    name: "National Fellowship for SC Students",
+                    description: "For SC students pursuing M.Phil/Ph.D",
+                    eligibility: "UGC-NET/CSIR-NET qualified SC students",
+                    amount: "₹25,000 - ₹28,000 per month",
+                    link: "https://www.ugc.ac.in/"
+                },
+                {
+                    name: "Rajiv Gandhi National Fellowship for ST Students",
+                    description: "For ST students pursuing M.Phil/Ph.D",
+                    eligibility: "UGC-NET qualified ST students",
+                    amount: "₹25,000 - ₹28,000 per month",
+                    link: "https://www.ugc.ac.in/"
+                },
+                {
+                    name: "Top Class Education for SC Students",
+                    description: "For SC students in top institutions",
+                    eligibility: "Admission in notified institutions, family income < ₹8 lakh",
+                    amount: "Full tuition fee + living expenses",
+                    link: "https://scholarships.gov.in/"
+                },
+                {
+                    name: "Dr. Ambedkar Central Sector Scheme",
+                    description: "Interest subsidy on education loans for SC students",
+                    eligibility: "SC students with education loan, family income < ₹4.5 lakh",
+                    amount: "Interest subsidy on loan",
+                    link: "https://scholarships.gov.in/"
+                },
+                {
+                    name: "National Overseas Scholarship for SC/ST",
+                    description: "For higher studies abroad",
+                    eligibility: "SC/ST students for Masters/PhD abroad, family income < ₹6 lakh",
+                    amount: "Up to ₹20 lakh per year",
+                    link: "https://scholarships.gov.in/"
+                },
+                {
+                    name: "Free Coaching Scheme for SC/ST",
+                    description: "Coaching for competitive examinations",
+                    eligibility: "SC/ST students preparing for competitive exams",
+                    amount: "Free coaching + books",
+                    link: "https://scholarships.gov.in/"
+                },
+                {
+                    name: "Babu Jagjivan Ram Chhatrawas Yojana",
+                    description: "Hostel facilities for SC/ST students",
+                    eligibility: "SC/ST students in higher education",
+                    amount: "Hostel accommodation + maintenance",
+                    link: "https://scholarships.gov.in/"
+                },
+                {
+                    name: "National Scheduled Tribe Finance Corporation",
+                    description: "Financial assistance for economic development",
+                    eligibility: "ST individuals and families below poverty line",
+                    amount: "Loan up to ₹5 lakh at concessional rates",
+                    link: "https://nstfdc.nic.in/"
+                },
+                {
+                    name: "National Safai Karamcharis Finance Corporation",
+                    description: "For sanitation workers and their children",
+                    eligibility: "Safai Karamcharis and their dependents",
+                    amount: "Educational loan up to ₹5 lakh",
+                    link: "https://nskfdc.nic.in/"
+                },
+                {
+                    name: "Post-Matric Scholarship for OBC Students",
+                    description: "For OBC students in higher education",
+                    eligibility: "OBC (Non-Creamy Layer), family income < ₹1 lakh",
+                    amount: "₹380 - ₹17,000 per year",
+                    link: "https://scholarships.gov.in/"
+                }
+            ]
+        };
+
+        function showSignup() {
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('signupForm').classList.remove('hidden');
+        }
+
+        function showLogin() {
+            document.getElementById('signupForm').classList.add('hidden');
+            document.getElementById('loginForm').classList.remove('hidden');
+        }
+
+        function handleLogin(event) {
+            event.preventDefault();
+            document.getElementById('loginPage').classList.add('hidden');
+            document.getElementById('dashboard').classList.remove('hidden');
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            alert('Account created successfully! Please login.');
+            showLogin();
+        }
+
+        function logout() {
+            document.getElementById('dashboard').classList.add('hidden');
+            document.getElementById('loginPage').classList.remove('hidden');
+            hideScholarships();
+        }
+
+        function showScholarships(category) {
+            const categoryTitle = document.getElementById('categoryTitle');
+            const scholarshipList = document.getElementById('scholarshipList');
+            const listings = document.getElementById('scholarshipListings');
+
+            if (category === 'general') {
+                categoryTitle.textContent = 'General Scholarships';
+            } else if (category === 'minority') {
+                categoryTitle.textContent = 'Minority Scholarships';
+            } else {
+                categoryTitle.textContent = 'SC/ST Scholarships';
+            }
+
+            scholarshipList.innerHTML = '';
+            
+            scholarships[category].forEach(scholarship => {
+                const scholarshipCard = document.createElement('div');
+                scholarshipCard.className = 'border border-gray-200 rounded-lg p-6 hover:shadow-lg transition duration-300';
+                scholarshipCard.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <h4 class="text-xl font-semibold text-gray-800">${scholarship.name}</h4>
+                        <span class="bg-green-100 text-green-800 text-sm font-medium px-3 py-1 rounded-full">${scholarship.amount}</span>
+                    </div>
+                    <p class="text-gray-600 mb-3">${scholarship.description}</p>
+                    <p class="text-sm text-gray-500 mb-4"><strong>Eligibility:</strong> ${scholarship.eligibility}</p>
+                    <a href="${scholarship.link}" target="_blank" class="inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-4 rounded-lg transition duration-300">
+                        Apply Now
+                        <svg class="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </a>
+                `;
+                scholarshipList.appendChild(scholarshipCard);
+            });
+
+            listings.classList.remove('hidden');
+            listings.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideScholarships() {
+            document.getElementById('scholarshipListings').classList.add('hidden');
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97a68a19070da6dc',t:'MTc1NzA4MzgzMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
